@@ -1,3 +1,0 @@
-INDEX VERSION 1.134+/Users/sophiacheng/Documents/GitHub/supertestudo/.metadata/.plugins/org.eclipse.jdt.core
-3430166226.index
-1865797976.index
