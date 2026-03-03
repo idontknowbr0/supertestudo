@@ -10,11 +10,11 @@ NOTE: This class is the metaphorical "main method" of your program,
 import java.awt.*;
 import java.awt.event.*;
 
-class YourGameName extends Game {
+class SuperTestudo extends Game {
 	static int counter = 0;
 
-  public YourGameName() {
-    super("YourGameName!",800,600);
+  public SuperTestudo() {
+    super("SuperTestudo!",800,600);
     this.setFocusable(true);
 	this.requestFocus();
   }
@@ -32,7 +32,7 @@ class YourGameName extends Game {
   }
   
 	public static void main (String[] args) {
-   		YourGameName a = new YourGameName();
+   		SuperTestudo a = new SuperTestudo();
 		a.repaint();
   }
 }
