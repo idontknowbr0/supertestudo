@@ -8,11 +8,9 @@ NOTE: This class is the metaphorical "main method" of your program,
 
 */
 import java.awt.*;
-import java.awt.event.*;
 
-class SuperTestudo extends Game {
+public class SuperTestudo extends Game {
 	static int counter = 0;
-
   public SuperTestudo() {
     super("SuperTestudo!",800,600);
     this.setFocusable(true);
@@ -22,13 +20,8 @@ class SuperTestudo extends Game {
 	public void paint(Graphics brush) {
     	brush.setColor(Color.black);
     	brush.fillRect(0,0,width,height);
-    	
-    	// sample code for printing message for debugging
-    	// counter is incremented and this message printed
-    	// each time the canvas is repainted
-    	counter++;
-    	brush.setColor(Color.white);
-    	brush.drawString("Counter is " + counter,10,10);
+
+		player.paint(brush);
   }
   
 	public static void main (String[] args) {
