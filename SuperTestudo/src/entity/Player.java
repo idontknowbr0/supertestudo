@@ -15,8 +15,8 @@ public class Player extends Entity{
         getPlayerImage();
     }
     public void setDefaultValues(){
-        x = 100;
-        y = 100;
+        x = 48;
+        y = 552;
         speed = 4;
         direction = "normal";
         velocityY = 0;
@@ -44,7 +44,12 @@ public class Player extends Entity{
             direction = "right";
             x += speed;
         } else {
-            direction = "normal";
+            if(keyH.leftJustPressed){
+                direction = "normalLeft";
+            } else {
+                direction = "normal";
+            }
+
         }
     }
     public void getPlayerImage(){
@@ -60,7 +65,7 @@ public class Player extends Entity{
 
 
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println("Image not found");
         }
     }
     public void paint(Graphics g2){
@@ -68,13 +73,19 @@ public class Player extends Entity{
         boolean inAir = y < gp.getGameHeight() - 48;
 
         if (inAir) {
-            image = direction.equals("left") ? jumpLeft : jump;
+            if(direction.equals("left")){
+                image = jumpLeft;
+            } else{
+                image = jump;
+            }
         } else if (direction.equals("right")) {
             image = walk;
         } else if (direction.equals("left")) {
             image = walkLeft;
-        } else {
+        } else if(direction.equals("normal")){
             image = normal;
+        } else if(direction.equals("normalLeft")){
+            image = normalLeft;
         }
 
         if (image != null) {
@@ -83,5 +94,7 @@ public class Player extends Entity{
             g2.setColor(Color.orange);
             g2.fillRect(x, y, 48, 48);
         }
+        // System.out.println("value X: "+x);
+        // System.out.println("value Y: "+y);
     }
 }

@@ -5,6 +5,7 @@ public class KeyHandler implements KeyListener{
     public boolean upPressed, downPressed, leftPressed, rightPressed;
     /** True for one frame when W is first pressed (used for jump). */
     public boolean upJustPressed;
+    public boolean leftJustPressed;
 
     @Override
     public void keyPressed(KeyEvent e) {
@@ -18,6 +19,7 @@ public class KeyHandler implements KeyListener{
         }
         if(code == KeyEvent.VK_A){
             leftPressed = true;
+            leftJustPressed= true;
         }
         if(code == KeyEvent.VK_D){
             rightPressed = true;
