@@ -5,6 +5,7 @@ CLASS: Game
 DESCRIPTION: A painted canvas in its own window, updated every tenth second.
 USAGE: Extended by YourGameName.
 NOTE: You don't need to understand the details here, no fiddling neccessary.*/
+import camera.Camera;
 import entity.Player;
 import java.awt.*;
 import java.awt.event.*;
@@ -14,10 +15,8 @@ abstract class Game extends Canvas {
   protected int width, height;
   protected Image buffer;
   KeyHandler keyH = new KeyHandler();
-  int playerX = 100;
-  int playerY = 100;
-  int playerSpeed = 1;
-	Player player = new Player((SuperTestudo)this,keyH);
+  protected Camera camera = new Camera(0, 0);
+  Player player = new Player((SuperTestudo)this, keyH);
 
 	public Game(String name, int inWidth, int inHeight) {
 	  width = inWidth;
@@ -49,6 +48,7 @@ abstract class Game extends Canvas {
   public void update(Graphics brush) {
     player.update(brush);
     keyH.upJustPressed = false;
+    camera.update(player, width, height);
     paint(buffer.getGraphics());
     brush.drawImage(buffer,0,0,this);
     if (on) {sleep(10); repaint();}

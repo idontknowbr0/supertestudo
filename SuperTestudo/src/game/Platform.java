@@ -8,7 +8,12 @@ public class Platform extends Polygon{
     private final int platformHeight;
     private final Color color;
 
+    // public Platform(){
+    //     super(new Point[]{
 
+
+    //     }, position, rotation);
+    // }
     public Platform(int x, int y, int platformWidth, int platformHeight, Color color) {
         super(
             new Point[] {

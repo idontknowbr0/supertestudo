@@ -8,6 +8,8 @@ import javax.imageio.ImageIO;
 public class Player extends Entity{
     SuperTestudo gp;
     KeyHandler keyH;
+    private static final int WORLD_MAX_X = 2000;
+    private static int world_min_x = 0;
     public Player(SuperTestudo gp, KeyHandler keyH){
         this.gp = gp;
         this.keyH = keyH;
@@ -15,8 +17,8 @@ public class Player extends Entity{
         getPlayerImage();
     }
     public void setDefaultValues(){
-        x = 48;
-        y = 552;
+        x = 40;
+        y = 400;
         speed = 4;
         direction = "normal";
         velocityY = 0;
@@ -25,7 +27,7 @@ public class Player extends Entity{
     private static final double JUMP_FORCE = -14;
 
     public void update(Graphics brush){
-        int groundY = gp.getGameHeight() - 48;
+        int groundY = gp.getGameHeight() - 200; //48
 
         if (y >= groundY) {
             y = groundY;
@@ -45,6 +47,7 @@ public class Player extends Entity{
             direction = "right";
             facingLeft = false;
             x += speed;
+            world_min_x=x;
         } else {
             if(keyH.leftJustPressed){
                 direction = "normalLeft";
@@ -52,6 +55,8 @@ public class Player extends Entity{
                 direction = "normal";
             }
         }
+
+        x = Math.max(gp.getCamera().getX()+40, Math.min(x, WORLD_MAX_X));
     }
     public void getPlayerImage(){
         try {
@@ -69,9 +74,9 @@ public class Player extends Entity{
             System.err.println("Image not found");
         }
     }
-    public void paint(Graphics g2){
+    public void paint(Graphics brush){
         BufferedImage image = null;
-        boolean inAir = y < gp.getGameHeight() - 48;
+        boolean inAir = y < gp.getGameHeight() - 200;
 
         if (inAir) {
             image = facingLeft ? jumpLeft : jump;
@@ -88,10 +93,10 @@ public class Player extends Entity{
         }
 
         if (image != null) {
-            g2.drawImage(image, x-40, y-40, 48, 48, null);
+            brush.drawImage(image, x-40, y-40, 48, 48, null);
         } else {
-            g2.setColor(Color.orange);
-            g2.fillRect(x, y, 48, 48);
+            brush.setColor(Color.orange);
+            brush.fillRect(x, y, 48, 48);
         }
         // System.out.println("value X: "+x);
         // System.out.println("value Y: "+y);
