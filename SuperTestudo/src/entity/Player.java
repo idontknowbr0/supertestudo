@@ -39,9 +39,11 @@ public class Player extends Entity{
 
         if (keyH.leftPressed) {
             direction = "left";
+            facingLeft = true;
             x -= speed;
         } else if (keyH.rightPressed) {
             direction = "right";
+            facingLeft = false;
             x += speed;
         } else {
             if(keyH.leftJustPressed){
@@ -49,7 +51,6 @@ public class Player extends Entity{
             } else {
                 direction = "normal";
             }
-
         }
     }
     public void getPlayerImage(){
@@ -73,12 +74,9 @@ public class Player extends Entity{
         boolean inAir = y < gp.getGameHeight() - 48;
 
         if (inAir) {
-            if(direction.equals("left")){
-                image = jumpLeft;
-            } else{
-                image = jump;
-            }
+            image = facingLeft ? jumpLeft : jump;
         } else if (direction.equals("right")) {
+            keyH.leftJustPressed = false;
             image = walk;
         } else if (direction.equals("left")) {
             image = walkLeft;
@@ -86,6 +84,7 @@ public class Player extends Entity{
             image = normal;
         } else if(direction.equals("normalLeft")){
             image = normalLeft;
+            
         }
 
         if (image != null) {
