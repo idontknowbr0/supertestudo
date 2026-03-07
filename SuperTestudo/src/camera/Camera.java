@@ -35,5 +35,8 @@ public class Camera {
         if(playerScreenX>halfScreenWidth){
             this.x+= playerScreenX-halfScreenWidth;
         }
+        // Don't let the camera go past the world end (right edge of view = WORLD_MAX_X)
+        int maxCameraX = Player.WORLD_MAX_X - screenWidth+5;
+        this.x = Math.min(this.x, Math.max(0, maxCameraX));
     }
 }
