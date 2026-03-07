@@ -17,11 +17,14 @@ public class LuckyBlock extends Platform{
     public void paint(Graphics brush) {
         super.paint(brush);
         brush.setColor(Color.BLACK);
+        
         int centerX = (int) (position.x + getPlatformWidth() / 2);
         int centerY = (int) (position.y + getPlatformHeight() / 2);
+        
         Font prev = brush.getFont();
         Font qFont = new Font(Font.SANS_SERIF, Font.BOLD, 24);
         brush.setFont(qFont);
+        
         Graphics2D g2 = (Graphics2D) brush;
         int w = g2.getFontMetrics(qFont).stringWidth("?");
         int h = g2.getFontMetrics(qFont).getAscent();

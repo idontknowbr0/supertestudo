@@ -12,20 +12,28 @@ import camera.Camera;
 import java.awt.*;
 
 public class SuperTestudo extends Game {
-	static int counter = 0;
+	private Platform[] platforms;
+
 	private Platform[] elements;
 	private final int numberElements=10;
-  public SuperTestudo() {
-    super("SuperTestudo!",800,600);
-    this.setFocusable(true);
-	this.requestFocus();
-	LuckyBlock lb1= new LuckyBlock(50, 270);
-	LuckyBlock lb2= new LuckyBlock(700, 270);
-	elements = new Platform[numberElements];
-	elements[0]=lb1;
-	elements[1]=lb2;
+  	
+	public SuperTestudo() {
+		super("SuperTestudo!",800,600);
+		this.setFocusable(true);
+		this.requestFocus();
+		LuckyBlock lb1= new LuckyBlock(50, 270);
+		LuckyBlock lb2= new LuckyBlock(800, 270);
+		elements = new Platform[numberElements];
+		elements[0]=lb1;
+		elements[1]=lb2;
+
+		//platforms are the green rectangles that the player can jump on (at different heights)
+		platforms = new Platform[] {
+            new Platform(320, 325, 150, 18, new Color(34, 139, 34)),
+            new Platform(540, 270, 150, 18, new Color(34, 139, 34)),
+            new Platform(200, 200, 200, 18, new Color(34, 139, 34)),
+        };
   }
-  
   
 	public void paint(Graphics brush) {
 		brush.setColor(new Color(135, 206, 235));
@@ -35,17 +43,37 @@ public class SuperTestudo extends Game {
 		Graphics2D g2 = (Graphics2D) brush;
 		g2.translate(-camera.getX(), -camera.getY());
 
+		drawCloud(brush, 100, 100);
+		drawCloud(brush, 400, 50);
+		drawCloud(brush, 750, 120);
+		drawCloud(brush, 1100, 80);
+
 		Color brown = new Color(139, 69, 19);
 		Platform dirt = new Platform(-500, getGameHeight() - 190, 2000, 200, brown);
 		dirt.paint(brush);
 		Platform ground = new Platform(-500, getGameHeight() - 193, 2000, 10, Color.GREEN);
 		ground.paint(brush);
+
+		for (Platform p : platforms) {
+            p.paint(brush);
+        }
+		
 		for (Platform p : elements) {
 			if (p != null) p.paint(brush);
 		}
 
 		player.paint(brush);
 	}
+
+	// helper method for drawing cute lil clouds in the sky
+	private void drawCloud(Graphics brush, int x, int y) {
+		brush.setColor(Color.WHITE);
+
+		brush.fillOval(x, y, 40, 40);
+		brush.fillOval(x + 20, y - 10, 45, 45);
+		brush.fillOval(x + 40, y, 40, 40);
+	}
+
 	public Camera getCamera(){
 		return camera;
 	}
