@@ -8,7 +8,7 @@ import javax.imageio.ImageIO;
 public class Player extends Entity{
     SuperTestudo gp;
     KeyHandler keyH;
-    private static final int WORLD_MAX_X = 2000;
+    public static final int WORLD_MAX_X = 2000;
     private static int world_min_x = 0;
     public Player(SuperTestudo gp, KeyHandler keyH){
         this.gp = gp;
@@ -55,7 +55,7 @@ public class Player extends Entity{
                 direction = "normal";
             }
         }
-
+        
         x = Math.max(gp.getCamera().getX()+40, Math.min(x, WORLD_MAX_X));
     }
     public void getPlayerImage(){
