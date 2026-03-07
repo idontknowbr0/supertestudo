@@ -19,11 +19,12 @@ public class SuperTestudo extends Game {
     super("SuperTestudo!",800,600);
     this.setFocusable(true);
 	this.requestFocus();
-	LuckyBlock lb1= new LuckyBlock(50, 270);
-	LuckyBlock lb2= new LuckyBlock(700, 270);
+
 	elements = new Platform[numberElements];
-	elements[0]=lb1;
-	elements[1]=lb2;
+	elements[0]=new LuckyBlock(50, 270);
+	elements[1]=new LuckyBlock(700, 270);
+	elements[2] = new LuckyBlock(1800,270);
+
   }
   
   
@@ -36,9 +37,9 @@ public class SuperTestudo extends Game {
 		g2.translate(-camera.getX(), -camera.getY());
 
 		Color brown = new Color(139, 69, 19);
-		Platform dirt = new Platform(-500, getGameHeight() - 190, 2000, 200, brown);
+		Platform dirt = new Platform(-500, getGameHeight() - 190, 3000, 200, brown);
 		dirt.paint(brush);
-		Platform ground = new Platform(-500, getGameHeight() - 193, 2000, 10, Color.GREEN);
+		Platform ground = new Platform(-500, getGameHeight() - 193, 3000, 10, Color.GREEN);
 		ground.paint(brush);
 		for (Platform p : elements) {
 			if (p != null) p.paint(brush);
