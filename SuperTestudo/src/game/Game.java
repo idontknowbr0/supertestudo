@@ -14,6 +14,7 @@ abstract class Game extends Canvas {
   protected boolean on = true;
   protected int width, height;
   protected Image buffer;
+  
   KeyHandler keyH = new KeyHandler();
   protected Camera camera = new Camera(0, 0);
   Player player = new Player((SuperTestudo)this, keyH);
@@ -46,12 +47,15 @@ abstract class Game extends Canvas {
   // a second before repeating itself, assuming the game is on. This is done
   // to avoid a choppy painting experience if repainted in pieces.
   public void update(Graphics brush) {
-    player.update(brush);
+    Platform[] platforms = ((SuperTestudo)this).getPlatforms();
+    player.update(brush, platforms);
+    
     keyH.upJustPressed = false;
     camera.update(player, width, height);
+    
     paint(buffer.getGraphics());
     brush.drawImage(buffer,0,0,this);
-    if (on) {sleep(10); repaint();}
+    if (on) {sleep(16); repaint();}
   }
   
   // 'sleep' is a simple helper function used in 'update'.

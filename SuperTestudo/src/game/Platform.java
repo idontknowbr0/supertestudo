@@ -52,6 +52,10 @@ public class Platform extends Polygon{
         return position.x + platformWidth;
     }
 
+    public Polygon getPolygon() {
+        return this;
+    }
+
     public void paint(Graphics brush) {
         brush.setColor(color);
         Point[] points = getPoints();
