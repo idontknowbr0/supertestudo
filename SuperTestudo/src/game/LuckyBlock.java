@@ -6,11 +6,11 @@ import java.awt.Graphics2D;
 
 public class LuckyBlock extends Platform{
     //makes u immune for 10 seconds, needs to be able to collide,
-    private static final int platformWidth=35;
-    private static final int platformHeight=35;
+    private static final int PLATFORM_WIDTH=35;
+    private static final int PLATFORM_HEIGHT=35;
 
     public LuckyBlock(int x, int y){
-        super(x, y, platformWidth, platformHeight, Color.YELLOW);
+        super(x, y, PLATFORM_WIDTH, PLATFORM_HEIGHT, Color.YELLOW);
     }
 
     @Override
@@ -18,8 +18,8 @@ public class LuckyBlock extends Platform{
         super.paint(brush);
         brush.setColor(Color.BLACK);
         
-        int centerX = (int) (position.x + getPlatformWidth() / 2);
-        int centerY = (int) (position.y + getPlatformHeight() / 2);
+        int centerX = (int) (position.x + PLATFORM_WIDTH / 2);
+        int centerY = (int) (position.y + PLATFORM_HEIGHT / 2);
         
         Font prev = brush.getFont();
         Font qFont = new Font(Font.SANS_SERIF, Font.BOLD, 24);

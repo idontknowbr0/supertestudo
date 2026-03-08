@@ -1,11 +1,17 @@
 package entity;
 
+import game.Collidable;
 import game.KeyHandler;
+import game.Platform;
+import game.Point;
+import game.Polygon;
 import game.SuperTestudo;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
-public class Player extends Entity{
+
+
+public class Player extends Entity implements Collidable {
     SuperTestudo gp;
     KeyHandler keyH;
     public static final int WORLD_MAX_X = 2000;
@@ -19,6 +25,7 @@ public class Player extends Entity{
     public void setDefaultValues(){
         x = 40;
         y = 400;
+        isGrounded = false;
         speed = 4;
         direction = "normal";
         velocityY = 0;
@@ -26,18 +33,45 @@ public class Player extends Entity{
     private static final double GRAVITY = 0.6;
     private static final double JUMP_FORCE = -14;
 
-    public void update(Graphics brush){
+    public void update(Graphics brush, Platform[] platforms) {
         int groundY = gp.getGameHeight() - 200; //48
+        isGrounded = false;
 
         if (y >= groundY) {
             y = groundY;
             velocityY = 0;
+            isGrounded = true;
             if (keyH.upJustPressed) {
                 velocityY = JUMP_FORCE;
+                isGrounded = false;
             }
         }
         velocityY += GRAVITY;
         y += (int) velocityY;
+
+        if (platforms != null) {
+        for (Platform p : platforms) {
+            if (p == null) continue;
+            
+            Polygon poly = p.getPolygon();
+
+            //this checks Testudo's left and right edges against the platform's edges (weird logic that was causing bro to fall off early)
+            double myLeft = x - 20;  
+            double myRight = x + 20;
+
+            if (myRight > p.getLeftX() && myLeft < p.getRightX()) {
+                if (velocityY >= 0 && y >= p.getTopY() && y <= p.getTopY() + 20) {
+                    onCollision(poly);
+                    isGrounded = true; 
+                    if (keyH.upJustPressed) {
+                        velocityY = JUMP_FORCE;
+                        isGrounded = false;
+                    }
+                    break;
+                }
+            }
+        }
+    }
 
         if (keyH.leftPressed) {
             direction = "left";
@@ -56,7 +90,7 @@ public class Player extends Entity{
             }
         }
         
-        x = Math.max(gp.getCamera().getX()+40, Math.min(x, WORLD_MAX_X));
+        x = Math.max(0, Math.min(x, WORLD_MAX_X));
     }
     public void getPlayerImage(){
         try {
@@ -74,9 +108,32 @@ public class Player extends Entity{
             System.err.println("Image not found");
         }
     }
+
+    public boolean collides(Polygon other) {
+        Point[] myPoints = {
+            new game.Point(x - 20, y - 40), 
+            new game.Point(x + 20, y - 40),
+            new game.Point(x + 20, y),
+            new game.Point(x - 20, y) 
+        };
+
+        for (game.Point p : myPoints) {
+            if (other.contains(p)) return true;
+        }
+        return false;
+    }
+
+    public void onCollision(Polygon other) {
+        if (velocityY >= 0) { 
+            this.y = (int)other.position.y; 
+            this.velocityY = 0;
+        }
+    }
+
     public void paint(Graphics brush){
         BufferedImage image = null;
-        boolean inAir = y < gp.getGameHeight() - 200;
+        //boolean inAir = y < gp.getGameHeight() - 200;
+        boolean inAir = !isGrounded;
 
         if (inAir) {
             image = facingLeft ? jumpLeft : jump;
@@ -98,7 +155,5 @@ public class Player extends Entity{
             brush.setColor(Color.orange);
             brush.fillRect(x, y, 48, 48);
         }
-        // System.out.println("value X: "+x);
-        // System.out.println("value Y: "+y);
     }
 }

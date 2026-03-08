@@ -14,24 +14,32 @@ import java.awt.*;
 public class SuperTestudo extends Game {
 	private Platform[] platforms;
 
-	private Platform[] elements;
+	private Platform[] luckies;
 	private final int numberElements=10;
   	
 	public SuperTestudo() {
 		super("SuperTestudo!",800,600);
 		this.setFocusable(true);
 		this.requestFocus();
-		LuckyBlock lb1= new LuckyBlock(50, 270);
+		LuckyBlock lb1= new LuckyBlock(265, 75);
 		LuckyBlock lb2= new LuckyBlock(800, 270);
-		elements = new Platform[numberElements];
-		elements[0]=lb1;
-		elements[1]=lb2;
+		LuckyBlock lb3= new LuckyBlock(1300, 175);
+		LuckyBlock lb4= new LuckyBlock(1675, 270);
+		luckies = new Platform[numberElements];
+		luckies[0]=lb1;
+		luckies[1]=lb2;
+		luckies[2]=lb3;
+		luckies[3]=lb4;
 
 		//platforms are the green rectangles that the player can jump on (at different heights)
 		platforms = new Platform[] {
             new Platform(320, 325, 150, 18, new Color(34, 139, 34)),
             new Platform(540, 270, 150, 18, new Color(34, 139, 34)),
-            new Platform(200, 200, 200, 18, new Color(34, 139, 34)),
+            new Platform(200, 190, 200, 18, new Color(34, 139, 34)),
+			new Platform(710, 165, 150, 18, new Color(34, 139, 34)),
+			new Platform(950, 225, 150, 18, new Color(34, 139, 34)),
+			new Platform(1250, 300, 150, 18, new Color(34, 139, 34)),
+			new Platform(1550, 225, 150, 18, new Color(34, 139, 34)),
         };
   }
   
@@ -45,8 +53,10 @@ public class SuperTestudo extends Game {
 
 		drawCloud(brush, 100, 100);
 		drawCloud(brush, 400, 50);
-		drawCloud(brush, 750, 120);
+		drawCloud(brush, 750, 115);
 		drawCloud(brush, 1100, 80);
+		drawCloud(brush, 1500, 120);
+		drawCloud(brush, 1725, 135);
 
 		Color brown = new Color(139, 69, 19);
 		Platform dirt = new Platform(-500, getGameHeight() - 190, 3000, 200, brown);
@@ -58,7 +68,7 @@ public class SuperTestudo extends Game {
             p.paint(brush);
         }
 		
-		for (Platform p : elements) {
+		for (Platform p : luckies) {
 			if (p != null) p.paint(brush);
 		}
 
@@ -76,6 +86,9 @@ public class SuperTestudo extends Game {
 
 	public Camera getCamera(){
 		return camera;
+	}
+	public Platform[] getPlatforms() {
+    	return platforms;
 	}
   
 	public static void main (String[] args) {

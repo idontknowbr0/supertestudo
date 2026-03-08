@@ -4,6 +4,7 @@ import java.awt.image.BufferedImage;
 
 public class Entity {
     public int x, y;
+    public boolean isGrounded;
     public int speed;
     public double velocityY;
     public boolean facingLeft;
