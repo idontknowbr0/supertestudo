@@ -90,6 +90,11 @@ public class SuperTestudo extends Game {
 	public Platform[] getPlatforms() {
     	return platforms;
 	}
+
+	//returns the array of lucky blocks, which are used int he Player class to check for collisions
+	public Platform[] getLuckyBlocks() {
+		return luckies;
+	}
   
 	public static void main (String[] args) {
    		SuperTestudo a = new SuperTestudo();

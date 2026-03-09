@@ -9,13 +9,13 @@ the player and platforms. */
 public interface Collidable {
     /* Checks whether this element has collided with another Polygon.
      *
-     * @param other the other Polygon to check collision against
+     * @param other: the other Polygon to check collision against
      * @return true if the two polygons are intersecting/colliding, false otherwise
      */
     boolean collides(Polygon other);
 
-    /* Defines what happens when a collision occurs with another Polygon.
-     * @param other the Polygon this element has collided with
+    /* Defines what happens when a collision occurs with another Polygon (a platform, enemy, lucky block)
+     * @param other: the Polygon this element has collided with
      */
     void onCollision(Polygon other);
 }

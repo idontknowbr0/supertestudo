@@ -2,6 +2,7 @@ package entity;
 
 import game.Collidable;
 import game.KeyHandler;
+import game.LuckyBlock;
 import game.Platform;
 import game.Point;
 import game.Polygon;
@@ -33,7 +34,7 @@ public class Player extends Entity implements Collidable {
     private static final double GRAVITY = 0.6;
     private static final double JUMP_FORCE = -14;
 
-    public void update(Graphics brush, Platform[] platforms) {
+    public void update(Graphics brush, Platform[] platforms, Platform[] luckyBlocks){
         int groundY = gp.getGameHeight() - 200; //48
         isGrounded = false;
 
@@ -72,6 +73,47 @@ public class Player extends Entity implements Collidable {
             }
         }
     }
+    if (luckyBlocks != null) {
+        for (Platform p : luckyBlocks) {
+            if (p == null) continue;
+
+            if (p instanceof LuckyBlock) {
+                ((LuckyBlock) p).update();
+            }
+
+            double myLeft = x - 20;
+            double myRight = x + 20;
+            double myHead = y - 40;
+
+            if (myRight > p.getLeftX() && myLeft < p.getRightX()) {
+            
+                //head hitting the bottom of the block logic
+                double blockBottom = p.getTopY() + p.getPlatformHeight();
+                if (velocityY < 0 && myHead <= blockBottom && myHead >= blockBottom - 10) {
+                    
+                    // Trigger the rotation if it's a LuckyBlock
+                    if (p instanceof LuckyBlock) {
+                        ((LuckyBlock) p).hit();
+                    }
+
+                    // Make Testudo bounce back down
+                    y = (int)blockBottom + 41;
+                    velocityY = 2;
+                    break;
+                }
+
+                if (velocityY >= 0 && y >= p.getTopY() && y <= p.getTopY() + 20) {
+                    onCollision(p.getPolygon());
+                    isGrounded = true;
+                    if (keyH.upJustPressed) {
+                        velocityY = JUMP_FORCE;
+                        isGrounded = false;
+                    }
+                    break;
+                }
+            }
+        }
+    }
 
         if (keyH.leftPressed) {
             direction = "left";
@@ -89,9 +131,10 @@ public class Player extends Entity implements Collidable {
                 direction = "normal";
             }
         }
-        
         x = Math.max(0, Math.min(x, WORLD_MAX_X));
     }
+    
+
     public void getPlayerImage(){
         try {
             jump = ImageIO.read(getClass().getResourceAsStream("/player/testudoJump.png"));

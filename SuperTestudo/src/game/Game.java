@@ -48,14 +48,16 @@ abstract class Game extends Canvas {
   // to avoid a choppy painting experience if repainted in pieces.
   public void update(Graphics brush) {
     Platform[] platforms = ((SuperTestudo)this).getPlatforms();
-    player.update(brush, platforms);
+    Platform[] luckyBlocks = ((SuperTestudo)this).getLuckyBlocks();
+    
+    player.update(brush, platforms, luckyBlocks);
     
     keyH.upJustPressed = false;
     camera.update(player, width, height);
     
     paint(buffer.getGraphics());
     brush.drawImage(buffer,0,0,this);
-    if (on) {sleep(16); repaint();}
+    if (on) {sleep(10); repaint();}
   }
   
   // 'sleep' is a simple helper function used in 'update'.
