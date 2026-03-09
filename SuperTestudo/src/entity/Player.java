@@ -131,7 +131,8 @@ public class Player extends Entity implements Collidable {
                 direction = "normal";
             }
         }
-        x = Math.max(0, Math.min(x, WORLD_MAX_X));
+        int cameraLeft = gp.getCamera().getX();
+        x = Math.max(cameraLeft+40, Math.min(x, WORLD_MAX_X));
     }
     
 
