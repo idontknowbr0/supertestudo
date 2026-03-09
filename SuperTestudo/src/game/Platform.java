@@ -16,8 +16,8 @@ public class Platform extends Polygon{
                 new Point(platformWidth, platformHeight),
                 new Point(0, platformHeight)
             },
-            new Point(x, y),
-            0
+            new Point(x, y),0
+
         );
         this.platformWidth = platformWidth;
         this.platformHeight = platformHeight;

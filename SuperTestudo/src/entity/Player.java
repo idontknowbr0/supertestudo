@@ -62,8 +62,8 @@ public class Player extends Entity implements Collidable {
             Polygon poly = p.getPolygon();
 
             //this checks Testudo's left and right edges against the platform's edges (weird logic that was causing bro to fall off early)
-            double myLeft = x - 20;  
-            double myRight = x + 20;
+            double myLeft = x - 25;  
+            double myRight = x;
 
             if (myRight > p.getLeftX() && myLeft < p.getRightX()) {
                 if (velocityY >= 0 && y >= p.getTopY() && y <= p.getTopY() + 20) {
