@@ -18,6 +18,7 @@ public class Player extends Entity implements Collidable {
     public static final int WORLD_MAX_X = 2000;
     private static int world_min_x = 0;
     public static int coinCount=0;
+    
     public Player(SuperTestudo gp, KeyHandler keyH){
         this.gp = gp;
         this.keyH = keyH;
@@ -31,6 +32,10 @@ public class Player extends Entity implements Collidable {
         speed = 4;
         direction = "normal";
         velocityY = 0;
+    }
+    public int getY(){
+        
+        return y;
     }
     private static final double GRAVITY = 0.6;
     private static final double JUMP_FORCE = -14;
@@ -110,7 +115,7 @@ public class Player extends Entity implements Collidable {
                     
                     // Trigger the rotation if it's a LuckyBlock
                     if (p instanceof LuckyBlock) {
-                        ((LuckyBlock) p).hit();
+                        ((LuckyBlock) p).hit(this);
                     }
 
                     // Make Testudo bounce back down

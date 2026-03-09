@@ -17,12 +17,12 @@ public class LuckyBlock extends Platform {
     }
 
     // Call this when Testudo bumps his head on the lucky block.
-    public void hit() {
+    public void hit(Player player) {
         if (!isHit) {
             this.rotation = 45; // Rotate 45 degrees
             this.isHit = true;
-
-            coin = new Coin((int)position.x + PLATFORM_WIDTH / 2, (int)position.y);
+            int floorY = player.y+48;
+            coin = new Coin((int)position.x + PLATFORM_WIDTH / 2, (int)position.y,floorY);
         }
     }
 
@@ -34,24 +34,26 @@ public class LuckyBlock extends Platform {
 
     //private inner class requirement, only exists in the lucky block class and handles the coin logic and animations
     private class Coin implements Collidable{
-        double x, y;
+        int x, y;
+        private final int floorY;
         double velY = -8.0;
         double gravity = 0.5;
         int size = 12;
-        private Coin(int x, int y) {
+        private Coin(int x, int y, int floorY) {
             this.x = x;
             this.y = y;
+            this.floorY = floorY;
         }
 
         void update(Player player) {
             //coin goes up and then falls down
             velY += gravity;
-            y += velY;
+            y += (int)velY;
             
             //stops the coin from going down forever, disppears after a little distance
-            
-            if (y > player.y-10) {
-                coin.y = player.y-10;
+            if (y >= floorY) {
+                y=floorY;
+                velY=0;
             }
         }
         public boolean collides(Polygon other) {
@@ -74,7 +76,7 @@ public class LuckyBlock extends Platform {
             brush.drawOval((int)x - size/2, (int)y - size/2, size, size);
         }
     }
-
+    
     // Expose coin collision check for the player
     public boolean coinCollidesWith(Polygon playerPoly) {
         return coin != null && coin.collides(playerPoly);
