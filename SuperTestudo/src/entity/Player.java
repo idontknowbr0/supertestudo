@@ -17,6 +17,7 @@ public class Player extends Entity implements Collidable {
     KeyHandler keyH;
     public static final int WORLD_MAX_X = 2000;
     private static int world_min_x = 0;
+    public static int coinCount=0;
     public Player(SuperTestudo gp, KeyHandler keyH){
         this.gp = gp;
         this.keyH = keyH;
@@ -33,11 +34,10 @@ public class Player extends Entity implements Collidable {
     }
     private static final double GRAVITY = 0.6;
     private static final double JUMP_FORCE = -14;
-
     public void update(Graphics brush, Platform[] platforms, Platform[] luckyBlocks){
         int groundY = gp.getGameHeight() - 200; //48
         isGrounded = false;
-
+        
         if (y >= groundY) {
             y = groundY;
             velocityY = 0;
@@ -74,11 +74,28 @@ public class Player extends Entity implements Collidable {
         }
     }
     if (luckyBlocks != null) {
+        Point[] playerShape = {
+            new Point(0, 0),
+            new Point(40, 0),
+            new Point(40, 40),
+            new Point(0, 40)
+        };
+        Polygon playerPoly = new Polygon(playerShape, new Point(x - 20, y - 40), 0);
+
         for (Platform p : luckyBlocks) {
             if (p == null) continue;
 
             if (p instanceof LuckyBlock) {
-                ((LuckyBlock) p).update();
+                LuckyBlock lb = (LuckyBlock) p;
+                lb.update(this);
+
+                // coin vs. player collision
+                if (lb.coinCollidesWith(playerPoly)) {
+                    System.out.println("PICKED UP COIN");
+                    coinCount++;
+                    lb.onCollision();
+                    // TODO: apply coin effect (e.g., score, power-up) here
+                }
             }
 
             double myLeft = x - 20;
@@ -175,6 +192,7 @@ public class Player extends Entity implements Collidable {
     }
 
     public void paint(Graphics brush){
+        brush.drawString("Coins picked up: "+coinCount,gp.getCamera().getX()+5,gp.getCamera().getY()+10);
         BufferedImage image = null;
         //boolean inAir = y < gp.getGameHeight() - 200;
         boolean inAir = !isGrounded;

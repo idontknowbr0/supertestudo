@@ -47,6 +47,7 @@ abstract class Game extends Canvas {
   // a second before repeating itself, assuming the game is on. This is done
   // to avoid a choppy painting experience if repainted in pieces.
   public void update(Graphics brush) {
+    
     Platform[] platforms = ((SuperTestudo)this).getPlatforms();
     Platform[] luckyBlocks = ((SuperTestudo)this).getLuckyBlocks();
     
