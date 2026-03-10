@@ -18,7 +18,9 @@ public class Player extends Entity implements Collidable {
     public static final int WORLD_MAX_X = 2000;
     private static int world_min_x = 0;
     public static int coinCount=0;
-    
+    public static boolean superJump;
+    public static long superJumpEndTime;
+    public static final long SUPER_JUMP_DURATION_MS = 1500; 
     public Player(SuperTestudo gp, KeyHandler keyH){
         this.gp = gp;
         this.keyH = keyH;
@@ -32,17 +34,23 @@ public class Player extends Entity implements Collidable {
         speed = 4;
         direction = "normal";
         velocityY = 0;
+        superJump=false;
     }
     public int getY(){
         
         return y;
     }
-    private static final double GRAVITY = 0.6;
+    private static double GRAVITY = 0.6;
     private static final double JUMP_FORCE = -14;
     public void update(Graphics brush, Platform[] platforms, Platform[] luckyBlocks){
         int groundY = gp.getGameHeight() - 200; //48
         isGrounded = false;
-        
+        long now = System.currentTimeMillis();
+        if (superJump && now >= superJumpEndTime) {
+            superJump = false;
+        }
+        GRAVITY = superJump ? .4 : .6;
+        speed = superJump ? 6 : 4;
         if (y >= groundY) {
             y = groundY;
             velocityY = 0;
@@ -97,14 +105,13 @@ public class Player extends Entity implements Collidable {
                 // coin vs. player collision
                 if (lb.coinCollidesWith(playerPoly)) {
                     System.out.println("PICKED UP COIN");
-                    coinCount++;
                     lb.onCollision();
-                    // TODO: apply coin effect (e.g., score, power-up) here
+                    
                 }
             }
 
-            double myLeft = x - 20;
-            double myRight = x + 20;
+            double myLeft = x - 25;
+            double myRight = x;
             double myHead = y - 40;
 
             if (myRight > p.getLeftX() && myLeft < p.getRightX()) {
@@ -198,6 +205,10 @@ public class Player extends Entity implements Collidable {
 
     public void paint(Graphics brush){
         brush.drawString("Coins picked up: "+coinCount,gp.getCamera().getX()+5,gp.getCamera().getY()+10);
+        if (superJump) {
+            brush.drawString("Boost Activated!",gp.getCamera().getX()+5,gp.getCamera().getY()+25);
+        }
+        
         BufferedImage image = null;
         //boolean inAir = y < gp.getGameHeight() - 200;
         boolean inAir = !isGrounded;

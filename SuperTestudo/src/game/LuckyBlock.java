@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
 
 public class LuckyBlock extends Platform {
     //makes u immune for 10 seconds, needs to be able to collide,
@@ -11,7 +13,6 @@ public class LuckyBlock extends Platform {
     private static final int PLATFORM_HEIGHT=35;
     private boolean isHit = false;
     private Coin coin;
-
     public LuckyBlock(int x, int y){
         super(x, y, PLATFORM_WIDTH, PLATFORM_HEIGHT, Color.YELLOW);
     }
@@ -22,7 +23,13 @@ public class LuckyBlock extends Platform {
             this.rotation = 45; // Rotate 45 degrees
             this.isHit = true;
             int floorY = player.y+48;
-            coin = new Coin((int)position.x + PLATFORM_WIDTH / 2, (int)position.y,floorY);
+            int x=1;
+            int randomInt=(int)(Math.random()*3);
+            if(randomInt==0){
+                coin = new Fish((int)position.x + PLATFORM_WIDTH / 2, (int)position.y,floorY);
+            }else{
+                coin = new Coin((int)position.x + PLATFORM_WIDTH / 2, (int)position.y,floorY);
+            }
         }
     }
 
@@ -44,7 +51,6 @@ public class LuckyBlock extends Platform {
             this.y = y;
             this.floorY = floorY;
         }
-
         void update(Player player) {
             //coin goes up and then falls down
             velY += gravity;
@@ -76,6 +82,23 @@ public class LuckyBlock extends Platform {
             brush.drawOval((int)x - size/2, (int)y - size/2, size, size);
         }
     }
+    private class Fish extends Coin implements Collidable{
+        private final int floorY;
+        private Fish(int x, int y, int floorY) {
+            super(x,y,floorY);
+            this.floorY = floorY;
+        }
+        void paint(Graphics brush) {
+            try{
+            BufferedImage fish = ImageIO.read(getClass().getResourceAsStream("/tiles/fish2.png"));
+            brush.drawImage(fish,x-20, y-20, 30, 30, null);
+            } catch(Exception e) {
+                System.err.println("Image not found");
+        }
+        
+    }
+
+}
     
     // Expose coin collision check for the player
     public boolean coinCollidesWith(Polygon playerPoly) {
@@ -83,6 +106,13 @@ public class LuckyBlock extends Platform {
     }
     public void onCollision(){
         System.out.println("COIN COLLIDES");
+        if(coin instanceof Fish){
+            Player.superJump = true;
+            Player.superJumpEndTime=System.currentTimeMillis() + Player.SUPER_JUMP_DURATION_MS;
+        } else{
+            Player.coinCount++;
+        }
+
         coin=null;
     }
     @Override
@@ -108,6 +138,7 @@ public class LuckyBlock extends Platform {
         //draws the coin
         if (coin != null) {
                 coin.paint(brush);
+                
         }
     }
 }
