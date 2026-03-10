@@ -23,7 +23,6 @@ public class LuckyBlock extends Platform {
             this.rotation = 45; // Rotate 45 degrees
             this.isHit = true;
             int floorY = player.y+48;
-            int x=1;
             int randomInt=(int)(Math.random()*3);
             if(randomInt==0){
                 coin = new Fish((int)position.x + PLATFORM_WIDTH / 2, (int)position.y,floorY);
