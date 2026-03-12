@@ -43,6 +43,7 @@ public class SuperTestudo extends Game {
         };
   }
   
+  	@Override
 	public void paint(Graphics brush) {
 		brush.setColor(new Color(135, 206, 235));
 		brush.fillRect(0, 0, width, height);

@@ -27,9 +27,7 @@ public class Camera {
     }
     public void update(Player player, int screenWidth, int screenHeight){
         int halfScreenWidth=screenWidth/2;
-        int halfScreenHeight = screenHeight/2;
         int playerWorldX= player.x;
-        int playerWorldY = player.y;
         int playerScreenX = playerWorldX - this.x;
         
         if(playerScreenX>halfScreenWidth){

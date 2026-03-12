@@ -15,7 +15,40 @@ abstract class Game extends Canvas {
   protected int width, height;
   protected Image buffer;
   
-  KeyHandler keyH = new KeyHandler();
+  //anonymous class for key handling, so that we can set the booleans to true/false when keys are pressed/released
+  KeyHandler keyH = new KeyHandler(){
+    @Override
+    public void keyPressed(KeyEvent e) {
+        int code = e.getKeyCode();
+        if (code == KeyEvent.VK_W || code == KeyEvent.VK_UP) {
+            upPressed = true;
+            upJustPressed = true;
+        }
+        if (code == KeyEvent.VK_S || code == KeyEvent.VK_DOWN) {
+            downPressed = true;
+        }
+        if (code == KeyEvent.VK_A || code == KeyEvent.VK_LEFT) {
+            leftPressed = true;
+            leftJustPressed = true;
+        }
+        if (code == KeyEvent.VK_D || code == KeyEvent.VK_RIGHT) {
+            rightPressed = true;
+        }
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {}
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        int code = e.getKeyCode();
+        if (code == KeyEvent.VK_W || code == KeyEvent.VK_UP)  upPressed = false;
+        if (code == KeyEvent.VK_S || code == KeyEvent.VK_DOWN) downPressed = false;
+        if (code == KeyEvent.VK_A || code == KeyEvent.VK_LEFT) leftPressed = false;
+        if (code == KeyEvent.VK_D || code == KeyEvent.VK_RIGHT) rightPressed = false;
+    }
+  };
+
   protected Camera camera = new Camera(0, 0);
   Player player = new Player((SuperTestudo)this, keyH);
 
@@ -31,7 +64,10 @@ abstract class Game extends Canvas {
     frame.setVisible(true);
     frame.setResizable(false);
     frame.addWindowListener(new WindowAdapter() { 
-      public void windowClosing(WindowEvent e) {System.exit(0);} 
+      @Override
+      public void windowClosing(WindowEvent e) {
+        System.exit(0);
+      } 
     });
     
     buffer = createImage(width, height);
@@ -41,11 +77,13 @@ abstract class Game extends Canvas {
   public int getGameWidth() { return width; }
 
   // 'paint' will be called every tenth of a second that the game is on.
-	abstract public void paint(Graphics brush);
+	@Override
+  abstract public void paint(Graphics brush);
   
   // 'update' paints to a buffer then to the screen, then waits a tenth of
   // a second before repeating itself, assuming the game is on. This is done
   // to avoid a choppy painting experience if repainted in pieces.
+  @Override
   public void update(Graphics brush) {
     
     Platform[] platforms = ((SuperTestudo)this).getPlatforms();

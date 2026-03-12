@@ -182,6 +182,7 @@ public class Player extends Entity implements Collidable {
         }
     }
 
+    @Override
     public boolean collides(Polygon other) {
         Point[] myPoints = {
             new game.Point(x - 20, y - 40), 
@@ -196,6 +197,7 @@ public class Player extends Entity implements Collidable {
         return false;
     }
 
+    @Override
     public void onCollision(Polygon other) {
         if (velocityY >= 0) { 
             this.y = (int)other.position.y; 

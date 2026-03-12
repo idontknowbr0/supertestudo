@@ -61,15 +61,14 @@ public class LuckyBlock extends Platform {
                 velY=0;
             }
         }
+
+        @Override
         public boolean collides(Polygon other) {
             Point coinCenter = new Point(x,y);
-            if(other.contains(coinCenter)){
-                
-                return true;
-            }
-            return false;
-            
+            return other.contains(coinCenter);
         }
+        
+        @Override
         public void onCollision(Polygon other){
             System.out.println("COIN COLLIDES");
             coin=null;
@@ -81,12 +80,14 @@ public class LuckyBlock extends Platform {
             brush.drawOval((int)x - size/2, (int)y - size/2, size, size);
         }
     }
-    private class Fish extends Coin implements Collidable{
+    private class Fish extends Coin{
         private final int floorY;
         private Fish(int x, int y, int floorY) {
             super(x,y,floorY);
             this.floorY = floorY;
         }
+
+        @Override
         void paint(Graphics brush) {
             try{
             BufferedImage fish = ImageIO.read(getClass().getResourceAsStream("/tiles/fish2.png"));
