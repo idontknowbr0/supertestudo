@@ -6,6 +6,7 @@ DESCRIPTION: A painted canvas in its own window, updated every tenth second.
 USAGE: Extended by YourGameName.
 NOTE: You don't need to understand the details here, no fiddling neccessary.*/
 import camera.Camera;
+import entity.Enemy;
 import entity.Player;
 import java.awt.*;
 import java.awt.event.*;
@@ -90,6 +91,13 @@ abstract class Game extends Canvas {
     Platform[] luckyBlocks = ((SuperTestudo)this).getLuckyBlocks();
     
     player.update(brush, platforms, luckyBlocks);
+
+    Enemy[] enemies = ((SuperTestudo)this).getEnemies();
+    if (enemies != null) {
+      for (Enemy e : enemies) {
+        if (e.isAlive()) e.update(player);
+      }
+    }
     
     keyH.upJustPressed = false;
     camera.update(player, width, height);

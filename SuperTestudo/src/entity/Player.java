@@ -205,6 +205,10 @@ public class Player extends Entity implements Collidable {
         }
     }
 
+    public static void warning() {
+        System.out.println("Testudo needs to jump on top of the enemy to defeat it!");
+    }
+
     public void paint(Graphics brush){
         brush.drawString("Coins picked up: "+coinCount,gp.getCamera().getX()+5,gp.getCamera().getY()+10);
         if (superJump) {
