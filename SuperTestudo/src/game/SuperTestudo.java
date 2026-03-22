@@ -9,12 +9,14 @@ NOTE: This class is the metaphorical "main method" of your program,
 */
 
 import camera.Camera;
+import entity.Enemy;
 import java.awt.*;
 
 public class SuperTestudo extends Game {
 	private Platform[] platforms;
-
 	private Platform[] luckies;
+	private Enemy[] enemies;
+
 	private final int numberElements=10;
   	
 	public SuperTestudo() {
@@ -33,15 +35,22 @@ public class SuperTestudo extends Game {
 
 		//platforms are the green rectangles that the player can jump on (at different heights)
 		platforms = new Platform[] {
+			new Platform(200, 190, 200, 18, new Color(34, 139, 34)),
             new Platform(320, 325, 150, 18, new Color(34, 139, 34)),
             new Platform(540, 270, 150, 18, new Color(34, 139, 34)),
-            new Platform(200, 190, 200, 18, new Color(34, 139, 34)),
 			new Platform(710, 165, 150, 18, new Color(34, 139, 34)),
 			new Platform(950, 225, 150, 18, new Color(34, 139, 34)),
 			new Platform(1250, 300, 150, 18, new Color(34, 139, 34)),
 			new Platform(1550, 225, 150, 18, new Color(34, 139, 34)),
         };
-  }
+
+		enemies = new Enemy[] {
+		new Enemy(platforms[0]),  
+		new Enemy(platforms[2]), 
+		new Enemy(platforms[4]),  
+		new Enemy(platforms[6]),
+		};
+	}
   
   	@Override
 	public void paint(Graphics brush) {
@@ -73,6 +82,10 @@ public class SuperTestudo extends Game {
 			if (p != null) p.paint(brush);
 		}
 
+		for (Enemy e : enemies) {
+    		e.paint(brush);
+		}
+
 		player.paint(brush);
 	}
 
@@ -93,8 +106,11 @@ public class SuperTestudo extends Game {
 	}
 
 	//returns the array of lucky blocks, which are used int he Player class to check for collisions
-	public Platform[] getLuckyBlocks() {
+	public Platform[] getLuckyBlocks(){
 		return luckies;
+	}
+	public Enemy[] getEnemies(){ 
+		return enemies; 
 	}
   
 	public static void main (String[] args) {
