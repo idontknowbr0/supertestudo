@@ -16,6 +16,8 @@ import java.awt.*;
  * The main game class for SuperTestudo. Extends Game to provide the
  * concrete game world: platforms, lucky blocks, enemies, the player,
  * and background scenery. Acts as the entry point for the application.
+ * 
+ * @author Aanchal Puri, Sophia Cheng
  */
 public class SuperTestudo extends Game {
 	private Platform[] platforms;

@@ -17,6 +17,9 @@ import java.awt.event.*;
  * Sets up the game window, input handling, buffered rendering stuff,
  * and the main game loop. Extended by SuperTestudo, which provides
  * the concrete paint method and game-specific state.
+ * 
+ * @author Aanchal Puri
+ * @author Sophia Cheng
  */
 abstract class Game extends Canvas {
   protected boolean on = true;
