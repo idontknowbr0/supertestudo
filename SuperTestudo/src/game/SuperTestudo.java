@@ -1,8 +1,8 @@
 package game;
 
 /*
-CLASS: YourGameNameoids
-DESCRIPTION: Extending Game, YourGameName is all in the paint method.
+CLASS: SuperTestudo
+DESCRIPTION: Extending Game, SuperTestudo is all in the paint method.
 NOTE: This class is the metaphorical "main method" of your program,
       it is your control center.
 
@@ -12,6 +12,11 @@ import camera.Camera;
 import entity.Enemy;
 import java.awt.*;
 
+/**
+ * The main game class for SuperTestudo. Extends Game to provide the
+ * concrete game world: platforms, lucky blocks, enemies, the player,
+ * and background scenery. Acts as the entry point for the application.
+ */
 public class SuperTestudo extends Game {
 	private Platform[] platforms;
 	private Platform[] luckies;
@@ -19,6 +24,10 @@ public class SuperTestudo extends Game {
 
 	private final int numberElements=10;
   	
+	/**
+     * Constructs the SuperTestudo game. Initializes the window, creates
+     * all lucky blocks, platforms, and enemies and places them in the world.
+     */
 	public SuperTestudo() {
 		super("SuperTestudo!",800,600);
 		this.setFocusable(true);
@@ -52,6 +61,14 @@ public class SuperTestudo extends Game {
 		};
 	}
   
+	/**
+     * Paints the full game world each frame. Draws the sky background,
+     * translates the graphics context by the camera offset, then renders
+     * clouds, ground, platforms, lucky blocks, enemies, and the player
+     * in back-to-front order.
+     *
+     * @param brush the Graphics context to paint with
+     */
   	@Override
 	public void paint(Graphics brush) {
 		brush.setColor(new Color(135, 206, 235));
@@ -89,7 +106,13 @@ public class SuperTestudo extends Game {
 		player.paint(brush);
 	}
 
-	// helper method for drawing cute lil clouds in the sky
+	/**
+     * Draws a simple three-oval cloud shape at the given position.
+     *
+     * @param brush the Graphics context to paint with
+     * @param x     the left x coordinate of the cloud
+     * @param y     the top y coordinate of the cloud
+     */
 	private void drawCloud(Graphics brush, int x, int y) {
 		brush.setColor(Color.WHITE);
 
@@ -98,21 +121,48 @@ public class SuperTestudo extends Game {
 		brush.fillOval(x + 40, y, 40, 40);
 	}
 
+	/**
+     * Returns the camera used to track the player across the world.
+     *
+     * @return the game's Camera instance
+     */
 	public Camera getCamera(){
 		return camera;
 	}
+
+	/**
+     * Returns the array of platforms the player can stand on. 
+	 * Used in other classes
+     *
+     * @return the platforms array
+     */
 	public Platform[] getPlatforms() {
     	return platforms;
 	}
 
-	//returns the array of lucky blocks, which are used int he Player class to check for collisions
+	/**
+     * Returns the array of lucky blocks the player can interact with.
+     *
+     * @return the lucky blocks array
+     */
 	public Platform[] getLuckyBlocks(){
 		return luckies;
 	}
+
+	/**
+     * Returns the array of enemies currently in the world.
+     *
+     * @return the enemies array
+     */
 	public Enemy[] getEnemies(){ 
 		return enemies; 
 	}
   
+	/**
+     * Creates and starts the game.
+     *
+     * @param args command line argument stuff
+     */
 	public static void main (String[] args) {
    		SuperTestudo a = new SuperTestudo();
 		a.repaint();

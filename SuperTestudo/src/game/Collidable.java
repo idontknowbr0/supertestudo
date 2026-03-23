@@ -1,10 +1,13 @@
 package game;
 
-/* interface for anything that collides between two Polygons, like the 
-player and platforms. Player implements this, and platforms can be checked 
-for collision with the player or the lucky blocks. Later on we can use it for 
-checking collision with enemies and stuff, but for now we just need it for 
-the player and platforms. */
+/** interface for anything that collides between two Polygons, like the 
+ * player and platforms. Player implements this, and platforms can be checked 
+ * for collision with the player or the lucky blocks. Later on we can use it for 
+ * checking collision with enemies and stuff, but for now we just need it for 
+ * the player and platforms. 
+ 
+ * @author Aanchal Puri (collision logic)
+ */
 
 public interface Collidable {
     /* Checks whether this element has collided with another Polygon.

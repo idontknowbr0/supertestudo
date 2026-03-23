@@ -12,6 +12,12 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
 
+/* Represents the player character (Testudo) in the SuperTestudo game.
+ * Handles movement, jumping, gravity, platform collision, lucky block
+ * interaction, and rendering of the player sprite.
+ * 
+ * @author Aanchal Puri, Sophia Cheng
+ */
 public class Player extends Entity implements Collidable {
     SuperTestudo gp;
     KeyHandler keyH;
@@ -21,12 +27,24 @@ public class Player extends Entity implements Collidable {
     public static boolean superJump;
     public static long superJumpEndTime;
     public static final long SUPER_JUMP_DURATION_MS = 1500; 
+    
+    private static double GRAVITY = 0.6;
+    private static final double JUMP_FORCE = -14;
+
+    /** Constructs a Player with references to the game panel and key handler.
+     *
+     * @param gp   the main game instance
+     * @param keyH the key handler tracking input state
+     */
     public Player(SuperTestudo gp, KeyHandler keyH){
         this.gp = gp;
         this.keyH = keyH;
         setDefaultValues();
         getPlayerImage();
     }
+
+    /** Resets the player to their starting position and default state.
+     */
     public void setDefaultValues(){
         x = 40;
         y = 400;
@@ -36,12 +54,24 @@ public class Player extends Entity implements Collidable {
         velocityY = 0;
         superJump=false;
     }
+
+    /** Returns the player's current y position in world coordinates.
+     *
+     * @return the y coordinate of the player
+     */
     public int getY(){
-        
         return y;
     }
-    private static double GRAVITY = 0.6;
-    private static final double JUMP_FORCE = -14;
+    
+    /**
+     * Updates the player's position and state of each frame. Handles gravity,
+     * jumping, platform collisions, lucky block interactions/collisions, horizontal
+     * movement, and camera bounds.
+     *
+     * @param brush       the Graphics context (used for coin count display)
+     * @param platforms   the array of platforms to check collision against
+     * @param luckyBlocks the array of lucky blocks to check for collisions against
+     */
     public void update(Graphics brush, Platform[] platforms, Platform[] luckyBlocks){
         int groundY = gp.getGameHeight() - 200; //48
         isGrounded = false;
@@ -164,7 +194,10 @@ public class Player extends Entity implements Collidable {
         x = Math.max(cameraLeft+40, Math.min(x, WORLD_MAX_X));
     }
     
-
+    /**
+     * Loads all player images from the resources folder.
+     * Prints an error if any image cannot be found.
+     */
     public void getPlayerImage(){
         try {
             jump = ImageIO.read(getClass().getResourceAsStream("/player/testudoJump.png"));
@@ -182,6 +215,11 @@ public class Player extends Entity implements Collidable {
         }
     }
 
+    /** Checks whether this player's bounding box overlaps with the given polygon.
+     *
+     * @param other the polygon to check against
+     * @return true if any corner of the player's hit box is inside the polygon
+     */
     @Override
     public boolean collides(Polygon other) {
         Point[] myPoints = {
@@ -197,6 +235,11 @@ public class Player extends Entity implements Collidable {
         return false;
     }
 
+    /** Responds to a collision with a platform polygon by snapping the player
+     * to the top of the platform and stopping downward velocity.
+     *
+     * @param other the platform polygon that was collided with
+     */
     @Override
     public void onCollision(Polygon other) {
         if (velocityY >= 0) { 
@@ -205,10 +248,19 @@ public class Player extends Entity implements Collidable {
         }
     }
 
+    /* Prints out a simple warning in the console when the player collides with 
+     * an enemy Mario without jumping on top of it.
+     */
     public static void warning() {
         System.out.println("Testudo needs to jump on top of the enemy to defeat it!");
     }
 
+    /** Paints the player sprite to the screen, choosing the correct image
+     * based on movement direction and grounded state. Also draws the coin
+     * counter and boost status in the top-left corner.
+     *
+     * @param brush the Graphics context to paint with
+     */
     public void paint(Graphics brush){
         brush.drawString("Coins picked up: "+coinCount,gp.getCamera().getX()+5,gp.getCamera().getY()+10);
         if (superJump) {

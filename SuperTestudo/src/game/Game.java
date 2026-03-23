@@ -11,13 +11,22 @@ import entity.Player;
 import java.awt.*;
 import java.awt.event.*;
 
+
+/**
+ * Abstract base class for the SuperTestudo game.
+ * Sets up the game window, input handling, buffered rendering stuff,
+ * and the main game loop. Extended by SuperTestudo, which provides
+ * the concrete paint method and game-specific state.
+ */
 abstract class Game extends Canvas {
   protected boolean on = true;
   protected int width, height;
   protected Image buffer;
   
-  //anonymous class for key handling, so that we can set the booleans to true/false when keys are pressed/released
-  KeyHandler keyH = new KeyHandler(){
+    /**
+     * Anonymous KeyHandler that sets input booleans when keys are
+     * pressed or released. Supports W/A/S/D and arrow keys.
+     */  KeyHandler keyH = new KeyHandler(){
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
@@ -53,6 +62,16 @@ abstract class Game extends Canvas {
   protected Camera camera = new Camera(0, 0);
   Player player = new Player((SuperTestudo)this, keyH);
 
+
+  /**
+   * Constructs the game window with the given title and dimensions.
+   * Registers the key listener, creates the frame, and initializes
+   * the off-screen buffer for double-buffered rendering.
+   *
+   * @param name     the title shown in the window's title bar
+   * @param inWidth  the width of the game window in pixels
+   * @param inHeight the height of the game window in pixels
+   */
 	public Game(String name, int inWidth, int inHeight) {
 	  width = inWidth;
 	  height = inHeight;
@@ -74,16 +93,37 @@ abstract class Game extends Canvas {
     buffer = createImage(width, height);
 	}
 
+  /**
+   * Returns the height of the game window.
+   *
+   * @return game height in pixels
+   */
   public int getGameHeight() { return height; }
+
+  /**
+   * Returns the width of the game window.
+   *
+   * @return game width in pixels
+   */
   public int getGameWidth() { return width; }
 
-  // 'paint' will be called every tenth of a second that the game is on.
+  /**
+   * Abstract paint method implemented by the subclass to draw
+   * all game elements each frame.
+   *
+   * @param brush the Graphics context to draw with
+   */
 	@Override
   abstract public void paint(Graphics brush);
   
-  // 'update' paints to a buffer then to the screen, then waits a tenth of
-  // a second before repeating itself, assuming the game is on. This is done
-  // to avoid a choppy painting experience if repainted in pieces.
+  /**
+   * The main game loop. Updates the player and all enemies, resets
+   * advances the camera, then paints to the off-screen buffer and 
+   * flips it to the screen. Sleeps 10ms between frames and sets when 
+   * the next repaint should occur.
+   *
+   * @param brush the Graphics context provided
+   */
   @Override
   public void update(Graphics brush) {
     
@@ -107,8 +147,16 @@ abstract class Game extends Canvas {
     if (on) {sleep(10); repaint();}
   }
   
-  // 'sleep' is a simple helper function used in 'update'.
+  /**
+   * Pauses the game loop for the given number of milliseconds.
+   *
+   * @param time the number of milliseconds to sleep
+   */  
   private void sleep(int time) {
-    try {Thread.sleep(time);} catch(Exception exc){};
+    try {Thread.sleep(time);
+
+    } catch(Exception exc){
+        System.out.println("SLEEP ERROR");
+    }
   }
 }
