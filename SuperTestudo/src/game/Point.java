@@ -34,6 +34,7 @@ public class Point implements Cloneable {
    * Returns a deep copy of this Point.
    * @return a new Point with the same coordinates
    */
+  @Override
   public Point clone() {
 	  return new Point(x, y);
   }
