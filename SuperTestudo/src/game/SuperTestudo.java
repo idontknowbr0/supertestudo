@@ -11,6 +11,8 @@ NOTE: This class is the metaphorical "main method" of your program,
 import camera.Camera;
 import entity.Enemy;
 import java.awt.*;
+import java.util.Arrays;
+import java.util.function.Consumer;
 
 /**
  * The main game class for SuperTestudo. Extends Game to provide the
@@ -80,12 +82,15 @@ public class SuperTestudo extends Game {
 		Graphics2D g2 = (Graphics2D) brush;
 		g2.translate(-camera.getX(), -camera.getY());
 
-		drawCloud(brush, 100, 100);
-		drawCloud(brush, 400, 50);
-		drawCloud(brush, 750, 115);
-		drawCloud(brush, 1100, 80);
-		drawCloud(brush, 1500, 120);
-		drawCloud(brush, 1725, 135);
+		/**
+		 * Using lambda to draw clouds from an array of coordinates, functional 
+		 * interface is the built-in Consumer interface
+		*/
+		int[][] clouds = {{100,100},{400,50},{750,115},{1100,80},{1500,120},{1725,135}};
+		Consumer<int[]> drawC = (c) -> {
+			drawCloud(brush, c[0], c[1]);
+		};
+		Arrays.stream(clouds).forEach(drawC);
 
 		Color brown = new Color(139, 69, 19);
 		Platform dirt = new Platform(-500, getGameHeight() - 190, 3000, 200, brown);

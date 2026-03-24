@@ -29,7 +29,8 @@ abstract class Game extends Canvas {
     /**
      * Anonymous KeyHandler that sets input booleans when keys are
      * pressed or released. Supports W/A/S/D and arrow keys.
-     */  KeyHandler keyH = new KeyHandler(){
+     */  
+    KeyHandler keyH = new KeyHandler(){
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
