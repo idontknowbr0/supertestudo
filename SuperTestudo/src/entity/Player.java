@@ -27,6 +27,8 @@ public class Player extends Entity implements Collidable {
     public static boolean superJump;
     public static long superJumpEndTime;
     public static final long SUPER_JUMP_DURATION_MS = 1500; 
+
+    public static int healthCount = 3;
     
     private static double GRAVITY = 0.6;
     private static final double JUMP_FORCE = -14;
@@ -53,6 +55,7 @@ public class Player extends Entity implements Collidable {
         direction = "normal";
         velocityY = 0;
         superJump=false;
+        healthCount = 3;
     }
 
     /** Returns the player's current y position in world coordinates.
@@ -261,8 +264,29 @@ public class Player extends Entity implements Collidable {
      *
      * @param brush the Graphics context to paint with
      */
+
+    public void drawHeart(Graphics brush, int x, int y, int width, int height) {
+        // Set the color for the heart (e.g., red)
+        brush.setColor(Color.RED);
+        
+        // Draw the two top ovals
+        brush.fillOval(x, y, width / 2, height / 2);
+        brush.fillOval(x + width / 2, y, width / 2, height / 2);
+
+        // Draw the bottom triangle/polygon
+        int[] triangleX = {x, x + width, x + width / 2};
+        int[] triangleY = {y + height / 2, y + height / 2, y + height};
+        brush.fillPolygon(triangleX, triangleY, 3);
+    }
+
     public void paint(Graphics brush){
         brush.drawString("Coins picked up: "+coinCount,gp.getCamera().getX()+5,gp.getCamera().getY()+10);
+        brush.drawString("Health: ", gp.getCamera().getX()+5, gp.getCamera().getY()+45);
+
+        for(int i = 0; i < healthCount; i++){
+            drawHeart(brush, gp.getCamera().getX() + 65 + i*20, gp.getCamera().getY() + 33, 15, 15);  
+        }
+
         if (superJump) {
             brush.drawString("Boost Activated!",gp.getCamera().getX()+5,gp.getCamera().getY()+25);
         }

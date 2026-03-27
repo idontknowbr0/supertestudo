@@ -124,7 +124,12 @@ public class Enemy {
             // side/body collision: player takes damage
             else if (playerBottom > topY + 10 && playerTop < bottomY) {
                 Player.warning();
+                Player.healthCount--;
                 deathCooldown = 120;
+            }
+            if (Player.healthCount <= 0) {
+                System.out.println("Game Over!");
+                System.exit(0);
             }
         }
     }
