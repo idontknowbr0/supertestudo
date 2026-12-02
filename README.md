@@ -1,6 +1,6 @@
 # SuperTestudo
 
-A custom 2D Java platformer inspired by classic side-scrollers, starring Testudo (the University of Maryland mascot) navigating platforms, dodging enemies, and collecting items. Built from scratch in Java using object-oriented principles and custom 2D collision geometry.
+A custom 2D Java platformer inspired by classic side-scrollers, starring Testudo (the University of Maryland mascot) navigating platforms, dodging enemies, and collecting items. Built from scratch in Java using object-oriented principles and custom 2D collision geometry. Featured video detailing how it works: https://youtu.be/1yCCUG0-YJ0
 
 ## Features
 - **Custom 2D Game Engine & Loop:** Built in pure Java without external game engines, featuring a dedicated game loop (`Game.java`, `SuperTestudo.java`) and responsive keyboard input handling (`KeyHandler.java`).
