@@ -34,3 +34,22 @@ SuperTestudo/
     ├── player/                 # Player directional and action sprites
     ├── enemy/                  # Enemy sprites
     └── tiles/                  # Environment tiles (brick, dirt, grass, lucky block, fish)
+Getting Started
+Prerequisites
+Java Development Kit (JDK) 8 or higher
+
+Running the Game
+Clone the repository:
+
+Bash
+git clone [https://github.com/yourusername/supertestudo.git](https://github.com/yourusername/supertestudo.git)
+cd supertestudo/SuperTestudo
+Compile the source files:
+
+Bash
+javac -d bin src/camera/*.java src/entity/*.java src/game/*.java
+Run the application (ensure res/ is on your classpath or working directory):
+
+Bash
+java -cp bin:res game.SuperTestudo
+(On Windows, replace : with ; in -cp bin;res.)
